@@ -1,0 +1,9 @@
+/* The panel's own styles. All of them are
+   inside `.tkp`, so the page around the panel keeps its own, and they need no Tailwind. */
+@import "./tokens.css";
+@import "./light.css";
+@import "./base.css";
+@import "./frame.css";
+@import "./list.css";
+@import "./form.css";
+@import "./widgets.css";

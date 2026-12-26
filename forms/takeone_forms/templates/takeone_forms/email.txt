@@ -1,0 +1,12 @@
+{% autoescape off %}Somebody sent the form "{{ form }}" at {{ address }}{{ page }}:
+
+{{ answers }}
+{% if cut %}
+This is only the beginning. See the whole answer in Admin.
+{% endif %}{% if files %}
+The files are in Admin.
+{% endif %}{% if email %}
+Reply to this email to answer {{ name }}.
+{% endif %}{% if link %}
+See it with your other answers: {{ link }}
+{% endif %}{% endautoescape %}

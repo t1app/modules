@@ -1,0 +1,4 @@
+{% autoescape off %}Sign-in codes for {{ site }} are paused until tomorrow: the daily limit of {{ limit }} was reached, which can mean someone is abusing the sign-in form.
+
+Visitors who are already signed in stay signed in. New codes are sent again from midnight UTC.
+{% endautoescape %}

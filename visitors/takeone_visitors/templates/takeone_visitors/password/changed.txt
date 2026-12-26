@@ -1,0 +1,6 @@
+{% autoescape off %}A password for your account at {{ site }} was just chosen, and every other browser was signed out.
+
+If that was you, there is nothing to do.
+
+If it wasn't, somebody else can read your email. Change the password of your email first, then open your account at {{ site }} and choose a new password there.
+{% endautoescape %}

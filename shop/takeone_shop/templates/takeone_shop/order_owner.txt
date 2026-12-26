@@ -1,0 +1,21 @@
+{% autoescape off %}You have a new {% if not on_delivery %}paid {% endif %}order on {{ address }}.
+
+Order {{ order.number }}
+
+{% for line in lines %}{{ line.quantity }} x {{ line.name }}{% if line.options %} ({{ line.options }}){% endif %}: {{ line.amount }}
+{% endfor %}
+Total: {{ total }}
+{% if on_delivery %}Not paid yet. The buyer pays you on delivery: {{ total }}
+{% endif %}
+Send it to:
+{% include "takeone_shop/order_address.txt" %}
+Email: {{ order.email }}{% if order.phone %}
+Phone: {{ order.phone }}{% endif %}{% if order.note %}
+
+Their note:
+{{ order.note }}{% endif %}
+
+{% if link %}See the order: {{ link }}
+
+{% endif %}Reply to this email to write to {{ order.name }}.
+{% endautoescape %}

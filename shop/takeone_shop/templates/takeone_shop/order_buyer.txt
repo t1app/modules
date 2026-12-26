@@ -1,0 +1,13 @@
+{% autoescape off %}Thank you for your order from {{ shop }}.
+
+Order {{ order.number }}
+
+{% for line in lines %}{{ line.quantity }} x {{ line.name }}{% if line.options %} ({{ line.options }}){% endif %}: {{ line.amount }}
+{% endfor %}
+Total: {{ total }}
+{% if on_delivery %}You pay on delivery: {{ total }}
+{% endif %}
+It will be sent to:
+{% include "takeone_shop/order_address.txt" %}
+To ask about your order, reply to this email.
+{% endautoescape %}

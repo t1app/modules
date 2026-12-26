@@ -1,0 +1,5 @@
+Visitors sign in to the website with their email, and stay signed in for 30 days. The owner chooses how in Settings, Visitor sign-in: with a 6-digit code by email (on at first), with a password, or either. The owner sees who has signed in under Admin, Visitors, and can change a visitor's language there. There are no tools for it, and you can't change the choice: say where it is.
+
+- Switched on, the website gets an account page at `/account/` (its address is a setting): the sign-in, and for who is signed in their name, their language (at first that of the page they signed up on), a new password where there are passwords, Sign out and Delete my profile. It isn't in the menu. Its texts are `visitors.account.…` in `src/content.json`.
+- The form shows by itself whatever the owner chose. So never write on a page how one signs in ("we send you a code"), and never build a sign-in, a sign-up or a password field of your own.
+- For your own pages there are `SignedIn`, `SignedOut`, `SignInForm`, `AccountView`, `useVisitor` and `useAccountPath`: place and style them, never rewrite them.

@@ -1,0 +1,6 @@
+{% autoescape off %}Your sign-in code for {{ site }} is:
+
+{{ code }}
+
+It expires in {{ minutes }} minutes. If you didn't ask for it, ignore this email.
+{% endautoescape %}

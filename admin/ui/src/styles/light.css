@@ -1,0 +1,33 @@
+/* The panel's own look: light, like a page of a website, wherever it is drawn — over the
+   preview in the app, and at /admin on a website, hosted with us or on its own server.
+   The same names as tokens.css, whose dark values are the app's, with
+   the same hue. `.tkp-light` is for what stands in the panel's place around it (the page at
+   /admin, the app's message while the panel loads). */
+.tkp,
+.tkp-light {
+  color-scheme: light;
+  --background: oklch(0.985 0.004 80);
+  --foreground: oklch(0.22 0.012 60);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.22 0.012 60);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.22 0.012 60);
+  --primary: oklch(0.53 0.14 55); /* white text on it: about 5:1 */
+  --primary-foreground: oklch(0.99 0.005 80);
+  --secondary: oklch(0.95 0.006 70);
+  --secondary-foreground: oklch(0.22 0.012 60);
+  --muted: oklch(0.95 0.006 70);
+  --muted-foreground: oklch(0.47 0.015 60);
+  --accent: oklch(0.94 0.008 70);
+  --accent-foreground: oklch(0.22 0.012 60);
+  --border: oklch(0.89 0.008 70);
+  --input: oklch(0.87 0.008 70);
+  --ring: oklch(0.53 0.14 55);
+  --sidebar: oklch(0.97 0.005 70);
+  --sidebar-foreground: oklch(0.22 0.012 60);
+  --sidebar-border: oklch(0.89 0.008 70);
+  --tone-good: oklch(0.5 0.12 155);
+  --tone-warn: oklch(0.52 0.11 85);
+  --tone-bad: oklch(0.53 0.19 25);
+  --tone-info: oklch(0.5 0.1 235);
+}

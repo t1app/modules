@@ -1,0 +1,5 @@
+- **Pages** (`cms_list_pages`, `cms_update_page`, `cms_remove_page`, `cms_bulk_pages`): their address, title, search title, description, place in the menu, and draft or published. Each change is a new version at once. A page keeps its `name` when its address changes, and its texts go with it when it is removed. An owner's page that stands on a module's address gets another one this way.
+- **One page or several** is the word `"structure"` in `pages.json`: change that word and nothing else.
+- **The owner does the same by hand** under Admin, Pages and Admin, Images (the button below the preview). There they also put another picture in the place of one: the key stays, so a key you know may show another picture by now.
+- **You never replace a picture of the live website itself:** visitors would see it without Deploy. Add the new one and change the page to show it. `media_adjust` gives a turned picture a new key for the same reason.
+- A picture nothing uses is deleted after 30 days, one that was never used after 7. A replaced one can be put back for 30 days, under Admin, Images; Restore doesn't bring it back.

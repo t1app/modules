@@ -1,0 +1,295 @@
+/* The layout follows the panel's own size, not the window's: it may lie beside something. */
+.tkp {
+  --dim: var(--muted-foreground);
+  /* --under: what the page around it floats over its bottom edge (its height; none by default) */
+  container: tkp / size;
+  position: relative;
+  height: 100dvh;
+  color: var(--foreground);
+  font: 14px/1.5 var(--face-text);
+  -webkit-font-smoothing: antialiased;
+
+  .sheet {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: var(--background);
+  }
+  /* Over another page: it fills the place it is given. Closed, it is only out of sight, so
+     that it keeps what was typed and where it was scrolled to. */
+  &.over {
+    height: 100%;
+    pointer-events: none;
+
+    .sheet {
+      visibility: hidden;
+      opacity: 0;
+      translate: 0 8px;
+      transition: 0.15s ease-out;
+      transition-property: opacity, translate, visibility;
+    }
+    :is(dialog, .toast) {
+      pointer-events: auto;
+    }
+    &[data-open] .sheet {
+      visibility: visible;
+      opacity: 1;
+      translate: none;
+      pointer-events: auto;
+
+      &:not(.still) {
+        @starting-style {
+          opacity: 0;
+          translate: 0 8px;
+        }
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sheet {
+        transition: none;
+      }
+    }
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+  button,
+  input,
+  select,
+  textarea {
+    margin: 0;
+    font: inherit;
+    color: inherit;
+  }
+  /* An iPhone zooms into a field with smaller text when it is touched. */
+  @media (pointer: coarse) {
+    input,
+    select,
+    textarea {
+      font-size: max(16px, 1em);
+    }
+  }
+  button,
+  summary {
+    cursor: pointer;
+  }
+  a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  :is(.value, .help) a {
+    color: var(--primary);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  h1,
+  h2 {
+    margin: 0;
+    font-family: var(--face-display);
+    font-weight: 600;
+    text-wrap: balance;
+  }
+  h1 {
+    font-size: 24px;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+  h1:focus {
+    outline: none;
+  }
+  h2 {
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  p,
+  figure {
+    margin: 0;
+  }
+  .dim {
+    color: var(--dim);
+  }
+  /* "Loading…" only when it takes a while: a short one would only flicker. */
+  .late {
+    animation: tkp-late 0.15s 0.4s backwards;
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+  .help {
+    font-size: 13px;
+    color: var(--dim);
+  }
+  .err {
+    font-size: 13px;
+    color: var(--tone-bad);
+  }
+  /* Only read out. */
+  .unseen {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .row.head {
+    gap: 12px;
+  }
+  .row.head h1 {
+    flex: 1;
+    min-width: 180px;
+  }
+  .row.tight {
+    flex-wrap: nowrap;
+  }
+  .grow {
+    flex: 1;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 7px 13px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--card);
+    color: var(--foreground);
+    font-weight: 500;
+    white-space: nowrap;
+    text-align: center;
+    text-decoration: none;
+  }
+  .btn:hover {
+    background: var(--accent);
+  }
+  .btn.main {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: var(--primary-foreground);
+    font-weight: 600;
+  }
+  .btn.main:hover {
+    filter: brightness(1.08);
+  }
+  .btn.bad {
+    color: var(--tone-bad);
+  }
+  .btn.small {
+    padding: 3px 9px;
+    font-size: 13px;
+  }
+  .btn:disabled,
+  .btn[aria-disabled="true"],
+  .x:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+  /* A quiet button: a sign or a word. */
+  .x {
+    padding: 0 5px;
+    border: 0;
+    border-radius: 4px;
+    background: none;
+    color: var(--dim);
+  }
+  .x:not(:disabled):hover {
+    color: var(--foreground);
+  }
+
+  input:is([type="text"], [type="search"], [type="date"], [type="datetime-local"]),
+  select,
+  textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 8px 10px;
+    border: 1px solid var(--input);
+    border-radius: 8px;
+    background: var(--background);
+  }
+  select {
+    /* the list the browser draws */
+    height: 37px;
+    padding-block: 0;
+  }
+  [aria-invalid="true"] {
+    border-color: var(--tone-bad);
+  }
+  ::placeholder {
+    color: var(--dim);
+    opacity: 1;
+  }
+  textarea {
+    display: block;
+    min-height: 84px;
+    max-height: 60cqh;
+    resize: vertical;
+    field-sizing: content;
+  }
+  input[type="checkbox"] {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    accent-color: var(--primary);
+  }
+  .check {
+    display: flex;
+    gap: 9px;
+    align-items: center;
+  }
+
+  /* A card. */
+  .box {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--card);
+  }
+  .problem {
+    align-items: flex-start;
+  }
+  .pill {
+    display: inline-block;
+    padding: 1px 9px;
+    border: 1px solid currentColor;
+    border-radius: 99px;
+    color: var(--dim);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+  .pill.good {
+    color: var(--tone-good);
+  }
+  .pill.warn {
+    color: var(--tone-warn);
+  }
+  .pill.bad {
+    color: var(--tone-bad);
+  }
+  .pill.info {
+    color: var(--tone-info);
+  }
+}
+
+@keyframes tkp-late {
+  from {
+    opacity: 0;
+  }
+}

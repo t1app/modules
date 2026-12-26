@@ -1,0 +1,7 @@
+{% autoescape off %}{{ order.name }}
+{{ order.line1 }}
+{% if order.line2 %}{{ order.line2 }}
+{% endif %}{% if order.postal_code %}{{ order.postal_code }} {% endif %}{{ order.city }}
+{% if order.region %}{{ order.region }}
+{% endif %}{{ country }}
+{% endautoescape %}

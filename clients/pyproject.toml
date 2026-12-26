@@ -1,0 +1,23 @@
+[project]
+name = "takeone-clients"
+version = "0.38.0"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "django>=5.2,<5.3",
+    "django-ninja==1.8.0",
+    "idna>=3.7",
+    "pydantic>=2.9",
+    "takeone-core",
+]
+license = "AGPL-3.0-or-later"
+license-files = ["LICENSE"]
+
+[project.entry-points."takeone.modules"]
+takeone_clients = "takeone_clients.manifest:MANIFEST"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.uv.sources]
+takeone-core = { workspace = true }

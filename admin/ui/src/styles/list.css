@@ -1,0 +1,124 @@
+.tkp {
+  .tools input[type="search"] {
+    flex: 1 1 220px;
+    width: auto;
+  }
+  .tools select {
+    width: auto;
+    max-width: 100%;
+  }
+  .tools .check {
+    padding-inline: 4px;
+  }
+  .bulk {
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: var(--accent);
+  }
+  .tablebox {
+    position: relative;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow-x: auto;
+    /* A shadow at an edge that has more behind it: it stays, and what covers it scrolls. */
+    background:
+      linear-gradient(to right, var(--card) 40%, transparent) left / 48px 100% no-repeat local,
+      linear-gradient(to left, var(--card) 40%, transparent) right / 48px 100% no-repeat local,
+      linear-gradient(to right, oklch(0 0 0 / 0.8), transparent) left / 20px 100% no-repeat scroll,
+      linear-gradient(to left, oklch(0 0 0 / 0.8), transparent) right / 20px 100% no-repeat scroll,
+      var(--card);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  th {
+    padding: 9px 12px;
+    color: var(--dim);
+    font-size: 12px;
+    font-weight: 500;
+    text-align: left;
+    white-space: nowrap;
+  }
+  td {
+    padding: 9px 12px;
+    border-top: 1px solid var(--border);
+    vertical-align: middle;
+  }
+  :is(th, td).r {
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    white-space: nowrap;
+  }
+  .list tbody tr:hover {
+    background: var(--accent);
+  }
+  .list .tick {
+    width: 40px;
+    padding-right: 0;
+  }
+  .list .tick input {
+    display: block;
+  }
+  .list .pic {
+    width: 64px;
+  }
+  .open {
+    display: inline-block;
+    font-weight: 600;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  .open:hover {
+    color: var(--primary);
+  }
+  .open > span,
+  .under {
+    display: block;
+    color: var(--dim);
+    font-weight: 400;
+  }
+  .open + .pill {
+    margin-left: 8px;
+  }
+  .date {
+    white-space: nowrap;
+  }
+  .thumb {
+    display: block;
+    width: 40px;
+    height: 40px;
+    border-radius: 6px;
+    background: var(--accent);
+    object-fit: cover;
+  }
+  .moves {
+    display: inline-flex;
+    gap: 4px;
+  }
+  .nothing {
+    padding: 40px 16px;
+    color: var(--dim);
+    text-align: center;
+  }
+
+  @container tkp (max-width: 820px) {
+    .wide {
+      display: none;
+    }
+    .list :is(th, td) {
+      padding-inline: 8px;
+    }
+    .list .tick {
+      width: 32px;
+      padding-left: 12px;
+    }
+    .list .pic {
+      width: 52px;
+    }
+    .list .pill {
+      border-radius: 11px;
+      white-space: normal;
+    }
+  }
+}

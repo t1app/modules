@@ -1,0 +1,1143 @@
+{
+  "description": {
+    "shows": "The modules that are on and their content types, for this member",
+    "request": {
+      "method": "GET",
+      "path": "/content",
+      "body": null
+    },
+    "answer": {
+      "status": 200,
+      "body": {
+        "modules": [
+          {
+            "key": "notes",
+            "title": "Notes",
+            "description": "Short notes on your site",
+            "export": true,
+            "types": [
+              {
+                "key": "notes",
+                "one": "note",
+                "many": "Notes",
+                "title_field": "title",
+                "note": "Changes are on the website at once.",
+                "empty": "No notes yet.",
+                "search": true,
+                "attention": 2,
+                "export": true,
+                "currency": "EUR",
+                "can": {
+                  "add": true,
+                  "edit": true,
+                  "delete": true,
+                  "move": false
+                },
+                "fields": [
+                  {
+                    "key": "title",
+                    "kind": "text",
+                    "label": "Title",
+                    "help": "",
+                    "required": true,
+                    "read_only": false,
+                    "fixed": false,
+                    "aside": false,
+                    "copy": false,
+                    "default": "",
+                    "max_length": 80,
+                    "mailto": false
+                  },
+                  {
+                    "key": "body",
+                    "kind": "long",
+                    "label": "Text",
+                    "help": "",
+                    "required": false,
+                    "read_only": false,
+                    "fixed": false,
+                    "aside": false,
+                    "copy": false,
+                    "default": "",
+                    "max_length": 2000
+                  },
+                  {
+                    "key": "photos",
+                    "kind": "photos",
+                    "label": "Photos",
+                    "help": "The first photo is shown in lists.",
+                    "required": false,
+                    "read_only": false,
+                    "fixed": false,
+                    "aside": false,
+                    "copy": false,
+                    "default": [],
+                    "min_items": null,
+                    "max_items": 8,
+                    "for_rows": "parts",
+                    "captions": true
+                  },
+                  {
+                    "key": "sizes",
+                    "kind": "tags",
+                    "label": "What the parts differ in",
+                    "help": "Colour or size, for example. Each gets a column below.",
+                    "required": false,
+                    "read_only": false,
+                    "fixed": false,
+                    "aside": false,
+                    "copy": false,
+                    "default": [],
+                    "max_items": 3
+                  },
+                  {
+                    "key": "parts",
+                    "kind": "rows",
+                    "label": "Parts and prices",
+                    "help": "One row for each version there is.",
+                    "required": false,
+                    "read_only": false,
+                    "fixed": false,
+                    "aside": false,
+                    "copy": false,
+                    "default": [],
+                    "one": "part",
+                    "fields": [
+                      {
+                        "key": "price",
+                        "kind": "money",
+                        "label": "Price",
+                        "help": "",
+                        "required": true,
+                        "read_only": false,
+                        "fixed": false,
+                        "aside": false,
+                        "copy": false,
+                        "default": null
+                      },
+                      {
+                        "key": "counted",
+                        "kind": "bool",
+                        "label": "Count stock",
+                        "help": "",
+                        "required": false,
+                        "read_only": false,
+                        "fixed": false,
+                        "aside": false,
+                        "copy": false,
+                        "default": true
+                      },
+                      {
+                        "key": "stock",
+                        "kind": "number",
+                        "label": "In stock",
+                        "help": "",
+                        "required": false,
+                        "read_only": false,
+                        "fixed": false,
+                        "aside": false,
+                        "copy": false,
+                        "default": 0,
+                        "min": 0,
+                        "max": null,
+                        "counted": true
+                      },
+                      {
+                        "key": "sku",
+                        "kind": "text",
+                        "label": "SKU",
+                        "help": "",
+                        "required": false,
+                        "read_only": false,
+                        "fixed": false,
+                        "aside": false,
+                        "copy": true,
+                        "default": "",
+                        "max_length": 40,
+                        "mailto": false
+                      }
+                    ],
+                    "columns_from": "sizes",
+                    "min_items": 1,
+                    "max_items": 100
+                  },
+                  {
+                    "key": "state",
+                    "kind": "choice",
+                    "label": "State",
+                    "help": "",
+                    "required": false,
+                    "read_only": false,
+                    "fixed": false,
+                    "aside": true,
+                    "copy": false,
+                    "default": "open",
+                    "choices": [
+                      {
+                        "value": "open",
+                        "label": "Open",
+                        "tone": "info"
+                      },
+                      {
+                        "value": "done",
+                        "label": "Done",
+                        "tone": "good"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "pinned",
+                    "kind": "bool",
+                    "label": "Keep it at the top",
+                    "help": "",
+                    "required": false,
+                    "read_only": false,
+                    "fixed": false,
+                    "aside": true,
+                    "copy": false,
+                    "default": false
+                  },
+                  {
+                    "key": "labels",
+                    "kind": "related",
+                    "label": "Labels",
+                    "help": "",
+                    "required": false,
+                    "read_only": false,
+                    "fixed": false,
+                    "aside": true,
+                    "copy": false,
+                    "default": [],
+                    "to": "labels",
+                    "many": true
+                  },
+                  {
+                    "key": "notebook",
+                    "kind": "related",
+                    "label": "Notebook",
+                    "help": "It can't be changed later.",
+                    "required": false,
+                    "read_only": false,
+                    "fixed": true,
+                    "aside": true,
+                    "copy": false,
+                    "default": null,
+                    "to": "labels",
+                    "many": false
+                  },
+                  {
+                    "key": "priority",
+                    "kind": "number",
+                    "label": "Priority",
+                    "help": "From 1 to 5.",
+                    "required": false,
+                    "read_only": true,
+                    "fixed": false,
+                    "aside": true,
+                    "copy": false,
+                    "default": null,
+                    "min": 1,
+                    "max": 5,
+                    "counted": false
+                  },
+                  {
+                    "key": "due",
+                    "kind": "date",
+                    "label": "Due",
+                    "help": "",
+                    "required": false,
+                    "read_only": false,
+                    "fixed": false,
+                    "aside": true,
+                    "copy": false,
+                    "default": null
+                  },
+                  {
+                    "key": "remind_at",
+                    "kind": "datetime",
+                    "label": "Remind me",
+                    "help": "",
+                    "required": false,
+                    "read_only": false,
+                    "fixed": false,
+                    "aside": true,
+                    "copy": false,
+                    "default": null
+                  },
+                  {
+                    "key": "fee",
+                    "kind": "money",
+                    "label": "Fee",
+                    "help": "",
+                    "required": false,
+                    "read_only": false,
+                    "fixed": false,
+                    "aside": true,
+                    "copy": false,
+                    "default": null
+                  },
+                  {
+                    "key": "source",
+                    "kind": "link",
+                    "label": "Where it's from",
+                    "help": "",
+                    "required": false,
+                    "read_only": true,
+                    "fixed": false,
+                    "aside": true,
+                    "copy": false,
+                    "default": null
+                  },
+                  {
+                    "key": "writer",
+                    "kind": "text",
+                    "label": "Writer",
+                    "help": "",
+                    "required": false,
+                    "read_only": false,
+                    "fixed": false,
+                    "aside": true,
+                    "copy": true,
+                    "default": "",
+                    "max_length": null,
+                    "mailto": true
+                  },
+                  {
+                    "key": "asked",
+                    "kind": "pairs",
+                    "label": "What was asked",
+                    "help": "",
+                    "required": false,
+                    "read_only": true,
+                    "fixed": false,
+                    "aside": true,
+                    "copy": false,
+                    "default": []
+                  },
+                  {
+                    "key": "attached",
+                    "kind": "files",
+                    "label": "Attached",
+                    "help": "",
+                    "required": false,
+                    "read_only": true,
+                    "fixed": false,
+                    "aside": true,
+                    "copy": false,
+                    "default": []
+                  },
+                  {
+                    "key": "created_at",
+                    "kind": "datetime",
+                    "label": "Written",
+                    "help": "",
+                    "required": false,
+                    "read_only": true,
+                    "fixed": false,
+                    "aside": true,
+                    "copy": false,
+                    "default": null
+                  }
+                ],
+                "columns": [
+                  {
+                    "key": "photo",
+                    "label": "",
+                    "kind": "photo",
+                    "under": "",
+                    "minor": false
+                  },
+                  {
+                    "key": "title",
+                    "label": "Title",
+                    "kind": "text",
+                    "under": "body",
+                    "minor": false
+                  },
+                  {
+                    "key": "state",
+                    "label": "State",
+                    "kind": "choice",
+                    "under": "",
+                    "minor": false
+                  },
+                  {
+                    "key": "from_price",
+                    "label": "From",
+                    "kind": "money",
+                    "under": "",
+                    "minor": false
+                  },
+                  {
+                    "key": "stock",
+                    "label": "In stock",
+                    "kind": "number",
+                    "under": "",
+                    "minor": false
+                  },
+                  {
+                    "key": "labels",
+                    "label": "Labels",
+                    "kind": "related",
+                    "under": "",
+                    "minor": true
+                  },
+                  {
+                    "key": "created_at",
+                    "label": "Written",
+                    "kind": "datetime",
+                    "under": "",
+                    "minor": true
+                  }
+                ],
+                "filters": [
+                  {
+                    "key": "state",
+                    "label": "Any state",
+                    "kind": "choice",
+                    "choices": [
+                      {
+                        "value": "open",
+                        "label": "Open",
+                        "tone": "info"
+                      },
+                      {
+                        "value": "done",
+                        "label": "Done",
+                        "tone": "good"
+                      }
+                    ],
+                    "to": ""
+                  },
+                  {
+                    "key": "labels",
+                    "label": "Any label",
+                    "kind": "related",
+                    "choices": [],
+                    "to": "labels"
+                  },
+                  {
+                    "key": "low",
+                    "label": "Low stock",
+                    "kind": "bool",
+                    "choices": [],
+                    "to": ""
+                  }
+                ],
+                "actions": [
+                  {
+                    "key": "finish",
+                    "label": "Mark as done",
+                    "allowed": true,
+                    "when": {
+                      "field": "state",
+                      "values": [
+                        "open"
+                      ]
+                    },
+                    "confirm": "",
+                    "destructive": false,
+                    "main": true,
+                    "bulk": true,
+                    "inputs": []
+                  },
+                  {
+                    "key": "reopen",
+                    "label": "Open again",
+                    "allowed": true,
+                    "when": {
+                      "field": "state",
+                      "values": [
+                        "done"
+                      ]
+                    },
+                    "confirm": "",
+                    "destructive": false,
+                    "main": false,
+                    "bulk": true,
+                    "inputs": []
+                  },
+                  {
+                    "key": "shred",
+                    "label": "Shred",
+                    "allowed": false,
+                    "when": null,
+                    "confirm": "Shred this note? This can't be undone.",
+                    "destructive": true,
+                    "main": false,
+                    "bulk": false,
+                    "inputs": []
+                  }
+                ],
+                "on_open": "reopen"
+              },
+              {
+                "key": "labels",
+                "one": "label",
+                "many": "Labels",
+                "title_field": "name",
+                "note": "",
+                "empty": "No labels yet.",
+                "search": false,
+                "attention": 0,
+                "export": true,
+                "currency": "",
+                "can": {
+                  "add": true,
+                  "edit": true,
+                  "delete": true,
+                  "move": true
+                },
+                "fields": [
+                  {
+                    "key": "name",
+                    "kind": "text",
+                    "label": "Name",
+                    "help": "",
+                    "required": true,
+                    "read_only": false,
+                    "fixed": false,
+                    "aside": false,
+                    "copy": false,
+                    "default": "",
+                    "max_length": 40,
+                    "mailto": false
+                  },
+                  {
+                    "key": "parent",
+                    "kind": "related",
+                    "label": "Under",
+                    "help": "Leave it empty for a main label.",
+                    "required": false,
+                    "read_only": false,
+                    "fixed": true,
+                    "aside": false,
+                    "copy": false,
+                    "default": null,
+                    "to": "labels",
+                    "many": false
+                  }
+                ],
+                "columns": [
+                  {
+                    "key": "name",
+                    "label": "Name",
+                    "kind": "text",
+                    "under": "",
+                    "minor": false
+                  },
+                  {
+                    "key": "parent",
+                    "label": "Under",
+                    "kind": "related",
+                    "under": "",
+                    "minor": false
+                  },
+                  {
+                    "key": "notes",
+                    "label": "Notes",
+                    "kind": "number",
+                    "under": "",
+                    "minor": false
+                  }
+                ],
+                "filters": [],
+                "actions": [],
+                "on_open": ""
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "list": {
+    "shows": "One page of a list, searched and filtered",
+    "request": {
+      "method": "GET",
+      "path": "/content/notes/notes?q=m&state=open&low=false&page=1&per_page=50",
+      "body": null
+    },
+    "answer": {
+      "status": 200,
+      "body": {
+        "items": [
+          {
+            "id": "morning-mug",
+            "currency": "EUR",
+            "photo": "/media/clayMug000000001.jpg",
+            "title": "Morning mug",
+            "body": "A 300 ml mug, thrown by hand.\nSafe in the dishwasher.",
+            "state": "open",
+            "from_price": "24.00",
+            "stock": 10,
+            "labels": [
+              "cups",
+              "gifts"
+            ],
+            "created_at": "2026-12-20T10:15:00+00:00"
+          }
+        ],
+        "total": 1,
+        "page": 1,
+        "per_page": 50
+      }
+    }
+  },
+  "item": {
+    "shows": "A whole item",
+    "request": {
+      "method": "GET",
+      "path": "/content/notes/notes/morning-mug",
+      "body": null
+    },
+    "answer": {
+      "status": 200,
+      "body": {
+        "id": "morning-mug",
+        "currency": "EUR",
+        "title": "Morning mug",
+        "body": "A 300 ml mug, thrown by hand.\nSafe in the dishwasher.",
+        "photos": [
+          {
+            "media": "m/clayMug000000001",
+            "url": "/media/clayMug000000001.jpg",
+            "alt": "Brown mug on a table",
+            "for": null
+          },
+          {
+            "media": "m/blueMug000000002",
+            "url": "/media/blueMug000000002.jpg",
+            "alt": "The same mug in blue",
+            "for": "r2"
+          }
+        ],
+        "sizes": [
+          "Colour",
+          "Size"
+        ],
+        "parts": [
+          {
+            "id": "r1",
+            "sku": "MUG-CL",
+            "price": "24.00",
+            "stock": 7,
+            "counted": true,
+            "options": [
+              "Clay",
+              "Small"
+            ]
+          },
+          {
+            "id": "r2",
+            "sku": "MUG-BL",
+            "price": "26.00",
+            "stock": 3,
+            "counted": true,
+            "options": [
+              "Sea blue",
+              "Small"
+            ]
+          }
+        ],
+        "state": "open",
+        "pinned": false,
+        "labels": [
+          "cups",
+          "gifts"
+        ],
+        "notebook": "kitchen",
+        "priority": 2,
+        "due": "2026-12-24",
+        "remind_at": "2026-12-23T08:00:00+00:00",
+        "fee": "3.50",
+        "source": "https://example.com/mugs",
+        "writer": "ana@example.com",
+        "asked": [
+          {
+            "text": "The small one,\nif there is one.",
+            "label": "Which size?"
+          },
+          {
+            "text": "2026-12-24",
+            "label": "Until when?"
+          }
+        ],
+        "attached": [
+          {
+            "id": "1",
+            "name": "Скица.pdf",
+            "size": 2048
+          }
+        ],
+        "created_at": "2026-12-20T10:15:00+00:00"
+      }
+    }
+  },
+  "add": {
+    "shows": "A new item: plain lists, its rows with temporary ids that a photo may name. Any change but a photo's may have the header Idempotency-Key (16 to 64 of A-Z a-z 0-9 - _): the same request sent again with it is done once, and gets this answer again",
+    "request": {
+      "method": "POST",
+      "path": "/content/notes/notes",
+      "body": {
+        "title": "Dinner plate",
+        "body": "27 cm, sold one by one.",
+        "photos": [
+          {
+            "media": "m/sandPlate0000003",
+            "alt": "Sand plate",
+            "for": "new-1"
+          }
+        ],
+        "sizes": [
+          "Colour"
+        ],
+        "parts": [
+          {
+            "id": "new-1",
+            "options": [
+              "Sand"
+            ],
+            "price": "29.00",
+            "counted": true,
+            "stock": 41,
+            "sku": "PLT-SA"
+          },
+          {
+            "id": "new-2",
+            "options": [
+              "Ash"
+            ],
+            "price": "31.50",
+            "counted": false,
+            "sku": ""
+          }
+        ],
+        "state": "open",
+        "pinned": false,
+        "labels": [
+          "kitchen"
+        ],
+        "notebook": "kitchen",
+        "due": null,
+        "remind_at": "2027-01-04T08:00:00+00:00",
+        "fee": "2.00"
+      }
+    },
+    "answer": {
+      "status": 200,
+      "body": {
+        "item": {
+          "id": "dinner-plate",
+          "currency": "EUR",
+          "title": "Dinner plate",
+          "body": "27 cm, sold one by one.",
+          "photos": [
+            {
+              "media": "m/sandPlate0000003",
+              "url": "/media/sandPlate0000003.jpg",
+              "alt": "Sand plate",
+              "for": "r1"
+            }
+          ],
+          "sizes": [
+            "Colour"
+          ],
+          "parts": [
+            {
+              "id": "r1",
+              "sku": "PLT-SA",
+              "price": "29.00",
+              "stock": 41,
+              "counted": true,
+              "options": [
+                "Sand"
+              ]
+            },
+            {
+              "id": "r2",
+              "sku": "",
+              "price": "31.50",
+              "stock": 0,
+              "counted": false,
+              "options": [
+                "Ash"
+              ]
+            }
+          ],
+          "state": "open",
+          "pinned": false,
+          "labels": [
+            "kitchen"
+          ],
+          "notebook": "kitchen",
+          "priority": null,
+          "due": null,
+          "remind_at": "2027-01-04T08:00:00+00:00",
+          "fee": "2.00",
+          "source": null,
+          "writer": "",
+          "asked": [],
+          "attached": [],
+          "created_at": "2026-12-22T09:30:00+00:00"
+        },
+        "notice": ""
+      }
+    }
+  },
+  "change": {
+    "shows": "Only what changed: rows and photos set and removed, a counted number from and to, and in `columns` the names the rows' options are written for. It went well, and there is something to know",
+    "request": {
+      "method": "PATCH",
+      "path": "/content/notes/notes/morning-mug",
+      "body": {
+        "title": "Morning mug, large",
+        "state": "done",
+        "labels": [
+          "cups"
+        ],
+        "parts": {
+          "set": [
+            {
+              "id": "r1",
+              "stock": {
+                "from": 7,
+                "to": 9
+              }
+            },
+            {
+              "id": "new-1",
+              "options": [
+                "Green",
+                "Large"
+              ],
+              "price": "27.00",
+              "counted": true,
+              "stock": 4,
+              "sku": "MUG-GR"
+            }
+          ],
+          "remove": [
+            "r2"
+          ],
+          "columns": [
+            "Colour",
+            "Size"
+          ]
+        },
+        "photos": {
+          "set": [
+            {
+              "media": "m/clayMug000000001",
+              "alt": "Brown mug beside a book",
+              "for": "r1"
+            },
+            {
+              "media": "m/greenMug00000004",
+              "alt": "",
+              "for": "new-1"
+            }
+          ],
+          "remove": [
+            "m/blueMug000000002"
+          ],
+          "order": [
+            "m/greenMug00000004",
+            "m/clayMug000000001"
+          ]
+        }
+      }
+    },
+    "answer": {
+      "status": 200,
+      "body": {
+        "item": {
+          "id": "morning-mug",
+          "currency": "EUR",
+          "title": "Morning mug, large",
+          "body": "A 300 ml mug, thrown by hand.\nSafe in the dishwasher.",
+          "photos": [
+            {
+              "media": "m/greenMug00000004",
+              "url": "/media/greenMug00000004.jpg",
+              "alt": "",
+              "for": "r3"
+            },
+            {
+              "media": "m/clayMug000000001",
+              "url": "/media/clayMug000000001.jpg",
+              "alt": "Brown mug beside a book",
+              "for": "r1"
+            }
+          ],
+          "sizes": [
+            "Colour",
+            "Size"
+          ],
+          "parts": [
+            {
+              "id": "r1",
+              "sku": "MUG-CL",
+              "price": "24.00",
+              "stock": 9,
+              "counted": true,
+              "options": [
+                "Clay",
+                "Small"
+              ]
+            },
+            {
+              "id": "r3",
+              "options": [
+                "Green",
+                "Large"
+              ],
+              "price": "27.00",
+              "counted": true,
+              "stock": 4,
+              "sku": "MUG-GR"
+            }
+          ],
+          "state": "done",
+          "pinned": false,
+          "labels": [
+            "cups"
+          ],
+          "notebook": "kitchen",
+          "priority": 2,
+          "due": null,
+          "remind_at": "2026-12-23T08:00:00+00:00",
+          "fee": "3.50",
+          "source": "https://example.com/mugs",
+          "writer": "ana@example.com",
+          "asked": [
+            {
+              "text": "The small one,\nif there is one.",
+              "label": "Which size?"
+            },
+            {
+              "text": "2026-12-24",
+              "label": "Until when?"
+            }
+          ],
+          "attached": [
+            {
+              "id": "1",
+              "name": "Скица.pdf",
+              "size": 2048
+            }
+          ],
+          "created_at": "2026-12-20T10:15:00+00:00"
+        },
+        "notice": "It's done, so its date was taken off."
+      }
+    }
+  },
+  "refused": {
+    "shows": "Refused with places: a row's number is its position in the `set` that was sent",
+    "request": {
+      "method": "PATCH",
+      "path": "/content/notes/notes/morning-mug",
+      "body": {
+        "title": "",
+        "parts": {
+          "set": [
+            {
+              "id": "r2",
+              "sku": "MUG-SB"
+            },
+            {
+              "id": "new-1",
+              "options": [
+                "Green",
+                "Large"
+              ],
+              "price": "27.00",
+              "stock": 4
+            },
+            {
+              "id": "new-2",
+              "options": [
+                "Black",
+                "Large"
+              ],
+              "price": "about 30",
+              "stock": 1
+            }
+          ],
+          "remove": [
+            "r1"
+          ],
+          "columns": [
+            "Colour",
+            "Size"
+          ]
+        }
+      }
+    },
+    "answer": {
+      "status": 400,
+      "bodies": {
+        "app": {
+          "error": {
+            "code": "refused",
+            "message": "Not saved. See what's marked.",
+            "fields": {
+              "title": "Give the note a title.",
+              "parts.2.price": "Write the price as a number, like 24.00."
+            }
+          }
+        },
+        "key": {
+          "error": {
+            "code": "refused",
+            "message": "Not saved. See what's marked.",
+            "fields": {
+              "title": "Give the note a title.",
+              "parts.2.price": "Write the price as a number, like 24.00."
+            }
+          }
+        }
+      }
+    }
+  },
+  "refused_in_words": {
+    "shows": "Refused without a place: an action that doesn't fit the one item",
+    "request": {
+      "method": "POST",
+      "path": "/content/notes/notes/do/finish",
+      "body": {
+        "ids": [
+          "tall-vase"
+        ]
+      }
+    },
+    "answer": {
+      "status": 400,
+      "bodies": {
+        "app": {
+          "error": {
+            "code": "refused",
+            "message": "This doesn't apply to what you chose."
+          }
+        },
+        "key": {
+          "error": {
+            "code": "refused",
+            "message": "This doesn't apply to what you chose."
+          }
+        }
+      }
+    }
+  },
+  "action": {
+    "shows": "An action on a selection: done for those it fits",
+    "request": {
+      "method": "POST",
+      "path": "/content/notes/notes/do/finish",
+      "body": {
+        "ids": [
+          "morning-mug",
+          "tall-vase"
+        ]
+      }
+    },
+    "answer": {
+      "status": 200,
+      "body": {
+        "count": 1,
+        "notice": ""
+      }
+    }
+  },
+  "delete": {
+    "shows": "Several items deleted, one kept",
+    "request": {
+      "method": "POST",
+      "path": "/content/notes/notes/delete",
+      "body": {
+        "ids": [
+          "ramen-bowl",
+          "tall-vase"
+        ]
+      }
+    },
+    "answer": {
+      "status": 200,
+      "body": {
+        "count": 1,
+        "notice": "Pinned notes were kept: 1."
+      }
+    }
+  },
+  "move": {
+    "shows": "One place up or down; no body comes back",
+    "request": {
+      "method": "POST",
+      "path": "/content/notes/labels/move",
+      "body": {
+        "id": "cups",
+        "direction": "up"
+      }
+    },
+    "answer": {
+      "status": 204,
+      "body": null
+    }
+  },
+  "photo": {
+    "shows": "One photo, sent as the part `file` of a form",
+    "request": {
+      "method": "POST",
+      "path": "/content/notes/notes/photos",
+      "body": null
+    },
+    "answer": {
+      "status": 200,
+      "body": {
+        "media": "m/greenMug00000004",
+        "url": "/media/greenMug00000004.jpg"
+      }
+    }
+  },
+  "export": {
+    "shows": "A download too big for the request, being prepared; a small one is the file itself",
+    "request": {
+      "method": "GET",
+      "path": "/content/notes/notes/export",
+      "body": null
+    },
+    "answer": {
+      "status": 202,
+      "body": {
+        "id": 7,
+        "module": "notes",
+        "status": "preparing",
+        "failure": "",
+        "created_at": "2026-12-22T09:30:00Z",
+        "expires_at": null,
+        "download": null
+      }
+    }
+  },
+  "export_ready": {
+    "shows": "How far it is: ready, with the address of its file",
+    "request": {
+      "method": "GET",
+      "path": "/content/notes/export/7",
+      "body": null
+    },
+    "answer": {
+      "status": 200,
+      "body": {
+        "id": 7,
+        "module": "notes",
+        "status": "ready",
+        "failure": "",
+        "created_at": "2026-12-22T09:30:00Z",
+        "expires_at": "2026-12-23T09:31:00Z",
+        "download": "/app/api/sites/salon/content/notes/export/7/file"
+      }
+    }
+  }
+}

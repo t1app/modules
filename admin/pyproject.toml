@@ -1,0 +1,22 @@
+[project]
+name = "takeone-admin"
+version = "0.38.0"
+description = "The admin panel as a page of the website itself: /admin"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "django>=5.2,<5.3",
+    "django-ninja==1.8.0",
+    "takeone-core",
+]
+license = "AGPL-3.0-or-later"
+license-files = ["LICENSE"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["takeone_admin"]
+
+[tool.uv.sources]
+takeone-core = { workspace = true }

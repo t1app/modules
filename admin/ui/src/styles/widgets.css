@@ -1,0 +1,296 @@
+.tkp {
+  .money {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 170px;
+  }
+  input.short {
+    max-width: 170px;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    max-width: 100%;
+    padding: 2px 4px 2px 9px;
+    border-radius: 6px;
+    background: var(--accent);
+    overflow-wrap: anywhere;
+  }
+  .chip .name {
+    padding: 0;
+    border: 0;
+    border-radius: 3px;
+    background: none;
+    text-align: left;
+  }
+  .chip .name:hover {
+    color: var(--primary);
+  }
+  .chip .x:hover,
+  .rows .x:not(.copy, :disabled):hover,
+  .photo [data-do="remove"]:hover {
+    color: var(--tone-bad);
+  }
+  .copy {
+    line-height: 1;
+  }
+  .copy svg {
+    display: block;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.2;
+  }
+
+  .pairs {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 0;
+  }
+  .pairs dt {
+    color: var(--dim);
+  }
+  .pairs dd {
+    margin: 2px 0 0;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+  }
+  .files {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .files li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 12px;
+  }
+  .files .name {
+    overflow-wrap: anywhere;
+  }
+
+  .photos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+    gap: 12px;
+  }
+  .photo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+  .photo img {
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    aspect-ratio: 1;
+    border-radius: 8px;
+    background: var(--accent);
+    object-fit: cover;
+  }
+  .photos.one {
+    grid-template-columns: minmax(0, 420px) minmax(100px, 132px);
+  }
+  .one .photo img {
+    width: auto;
+    max-width: 100%;
+    max-height: 420px;
+    aspect-ratio: auto;
+    object-fit: contain;
+  }
+  .photo img.uploading {
+    opacity: 0.5;
+  }
+  .photo .row {
+    justify-content: space-between;
+    gap: 2px;
+  }
+  .drop {
+    position: relative;
+    display: grid;
+    place-content: center;
+    align-self: start;
+    aspect-ratio: 1;
+    padding: 8px;
+    border: 1px dashed var(--dim);
+    border-radius: 8px;
+    color: var(--dim);
+    text-align: center;
+    cursor: pointer;
+  }
+  .drop:hover {
+    border-color: var(--foreground);
+    color: var(--foreground);
+  }
+  .drop:focus-within {
+    outline: 2px solid var(--ring);
+  }
+  .drop input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+
+  /* A wide table scrolls by itself, up to the card's edges. */
+  .rows {
+    position: relative;
+    margin: 0 -16px;
+    padding: 0 16px;
+    overflow-x: auto;
+  }
+  .rows :is(td, th) {
+    padding: 5px 8px 5px 0;
+    border: 0;
+  }
+  .rows input[type="text"],
+  .rows select {
+    min-width: 78px;
+    padding: 6px 8px;
+  }
+  .rows td.copied {
+    position: relative;
+  }
+  .rows td:has(> .copy) > input {
+    padding-right: 26px;
+  }
+  .rows td > .copy {
+    position: absolute;
+    right: 12px;
+    bottom: 15px;
+  }
+  .rows input[type="checkbox"] {
+    display: block;
+  }
+  .rows .wrong td {
+    padding-top: 0;
+  }
+  .rows .wrong span {
+    display: block;
+  }
+  .rows.ro td {
+    padding-block: 8px;
+    border-top: 1px solid var(--border);
+  }
+  /* Rows as blocks, their cells under their names: with many columns, and with any where
+     they don't fit side by side. */
+  .field:has(> .blocks) {
+    container-type: inline-size;
+  }
+  .blocks :is(table, tbody, td) {
+    display: block;
+  }
+  .blocks thead {
+    display: none;
+  }
+  .blocks tr {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+    gap: 8px;
+    align-items: end;
+    position: relative;
+    padding-block: 12px;
+    border-top: 1px solid var(--border);
+  }
+  .blocks tr:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+  .blocks tr.wrong {
+    display: block;
+    padding-top: 0;
+    border-top: 0;
+  }
+  .rows.blocks td {
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    text-align: left;
+  }
+  .blocks td[data-label]::before {
+    content: attr(data-label) / "";
+    display: block;
+    margin-bottom: 2px;
+    color: var(--dim);
+    font-size: 12px;
+  }
+  .blocks td input[type="checkbox"] {
+    margin-block: 11px 10px;
+  }
+  .blocks td > .copy {
+    right: 6px;
+    bottom: 10px;
+  }
+  .blocks td > :is(input, select) {
+    display: block;
+  }
+  /* At the block's corner, so that it never needs a line of its own. */
+  .rows.blocks .out {
+    position: absolute;
+    top: 4px;
+    right: 0;
+  }
+  .blocks tr:first-child .out {
+    top: -8px;
+  }
+  .blocks .out .x {
+    padding: 4px 8px;
+  }
+  @container (min-width: 600px) {
+    .rows.blocks:not(.many) {
+      table {
+        display: table;
+      }
+      thead {
+        display: table-header-group;
+      }
+      tbody {
+        display: table-row-group;
+      }
+      tr {
+        display: table-row;
+        border-top: 0;
+      }
+      td {
+        display: table-cell;
+        padding: 5px 8px 5px 0;
+      }
+      td[data-label]::before {
+        display: none;
+      }
+      .out {
+        position: static;
+      }
+      .out .x {
+        padding: 0 5px;
+      }
+      td input[type="checkbox"] {
+        margin-block: 0;
+      }
+      td > .copy {
+        right: 12px;
+        bottom: 15px;
+      }
+      &.ro td {
+        padding-block: 8px;
+        border-top: 1px solid var(--border);
+      }
+      &.ro .r {
+        text-align: right;
+      }
+    }
+  }
+}
